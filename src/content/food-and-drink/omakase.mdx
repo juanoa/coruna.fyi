@@ -3,3 +3,32 @@ title: Omakase
 description: Cocina japonesa en pleno centro de Coruña
 image: tbd.jpg
 ---
+
+import ArticleBadge from '../../components/ArticleBadge.astro';
+import ImageGallery from '../../components/ImageGallery.astro';
+
+<div class="not-prose -mt-3 flex flex-wrap gap-1.5">
+  <ArticleBadge icon="star" tone="sea">
+    <span class="sr-only">Puntuación: 4,5 sobre 5</span>
+    <span aria-hidden="true">4,5/5</span>
+  </ArticleBadge>
+  <ArticleBadge icon="bowl-chopsticks" tone="clay">
+    <span class="sr-only">Cocina </span>Japonesa
+  </ArticleBadge>
+</div>
+
+Omakase es uno de esos restaurantes de los que te gustaría que hubiese más en la ciudad.
+
+Te cuento cómo funciona. El restaurante es tipo Omakase. Un omakase (お任せ) es una experiencia gastronómica japonesa cuyo nombre significa literalmente «lo dejo en tus manos». La idea de este restaurante es esa misma, disfrutar de la experiencia de la cocina mientra ves cómo cocinan y puedes charlar con el cocinero y el soumiller.
+
+<ImageGallery
+  label="Fotos de Omakase"
+  images={[
+    { src: '/images/omakase/img_7430.webp', alt: 'Menú degustación de Omakase sobre la mesa, entre copas', width: 960, height: 1280 },
+    { src: '/images/omakase/img_7427.webp', alt: 'Nigiri de atún sobre una tabla negra en la barra', width: 960, height: 1280 },
+  ]}
+/>
+
+Solo hay un menú de degustación y varía cada día en base al pescado de la lonja. Se pueden pedir algunas piezas a parte, te recomiendo que lo hables con el cheff.
+
+Una vez terminada la comida, puedes ir a **Bordello Cocktail**, a excasos metros de María Pita. Misma esencia japonesa, pero esta vez para beber algo.

@@ -1,0 +1,27 @@
+---
+import Icon, { type Props as IconProps } from './Icon.astro';
+
+const tones = {
+  neutral: 'bg-soft text-ink',
+  sea: 'bg-sea-light text-sea',
+  clay: 'bg-clay-light text-clay',
+  moss: 'bg-moss-light text-moss',
+};
+
+interface Props {
+  icon: IconProps['name'];
+  tone?: keyof typeof tones;
+}
+
+const { icon, tone = 'neutral' } = Astro.props;
+---
+
+<span class:list={[
+  'not-prose inline-flex min-h-6 max-w-full items-center gap-1.5 rounded-pill py-0.5 pr-2 pl-0.5 align-middle text-md leading-none font-medium',
+  tones[tone],
+]}>
+  <span class="flex size-5 shrink-0 items-center justify-center rounded-pill bg-paper" aria-hidden="true">
+    <Icon name={icon} size={12} />
+  </span>
+  <span><slot /></span>
+</span>

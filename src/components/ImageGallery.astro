@@ -1,18 +1,28 @@
 ---
-import images from '../data/gallery-images.json';
+import cityImages from '../data/gallery-images.json';
+
+interface Props {
+  images?: Pick<(typeof cityImages)[number], 'src' | 'alt' | 'width' | 'height'>[];
+  label?: string;
+}
+
+const { images, label = 'Galería de imágenes' } = Astro.props;
+const photos = images ?? cityImages;
 ---
 
-<section class="mt-12 max-sm:mt-9" aria-labelledby="gallery-title">
-  <div class="mb-6">
-    <h3 id="gallery-title" class="font-display text-3xl font-[450] leading-heading tracking-heading">
-      Galería de imágenes
-    </h3>
-    <p class="mt-3 text-label text-muted max-sm:text-sm">
-      Masonry con {images.length} fotografías. Cada imagen conserva su proporción, sin recortes.
-    </p>
-  </div>
-  <div class="columns-3 gap-x-3 max-lg:columns-2 max-sm:columns-1">
-    {images.map((image) => (
+<section class:list={['not-prose', images ? 'mt-6' : 'mt-12 max-sm:mt-9']} aria-label={label}>
+  {!images && (
+    <div class="mb-6">
+      <h3 class="font-display text-3xl font-[450] leading-heading tracking-heading">
+        {label}
+      </h3>
+      <p class="mt-3 text-label text-muted max-sm:text-sm">
+        Cada foto conserva su proporción.
+      </p>
+    </div>
+  )}
+  <div class:list={['gap-x-3 columns-1', photos.length > 1 && 'sm:columns-2', photos.length > 2 && 'lg:columns-3']}>
+    {photos.map((image) => (
       <figure class="mb-3 break-inside-avoid">
         <img
           class="block h-auto w-full rounded-photo bg-soft object-cover"
@@ -26,12 +36,12 @@ import images from '../data/gallery-images.json';
       </figure>
     ))}
   </div>
-  <details class="mt-1 text-caption text-muted max-sm:text-xs">
+  {!images && <details class="mt-1 text-caption text-muted max-sm:text-xs">
     <summary class="cursor-pointer touch-manipulation focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-sea focus-visible:outline-offset-5">
       Créditos de las fotografías de la galería
     </summary>
     <ul class="mt-3 list-disc pl-4.5 [&_li+li]:mt-1.5">
-      {images.map((image) => (
+      {cityImages.map((image) => (
         <li>
           <a
             class="underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-solid focus-visible:outline-sea focus-visible:outline-offset-5"
@@ -53,5 +63,5 @@ import images from '../data/gallery-images.json';
         </li>
       ))}
     </ul>
-  </details>
+  </details>}
 </section>
