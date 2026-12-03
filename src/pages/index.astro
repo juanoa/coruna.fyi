@@ -4,7 +4,10 @@ import HomeLayout from "../layouts/HomeLayout.astro";
 import NoteList from "../components/NoteList.astro";
 import HomeCarousel from "../components/HomeCarousel.astro";
 import { getGuideEntry, getGuideHref } from "../data/guide";
-const entry = await getGuideEntry("obelisco-y-calle-real");
+const guideEntries = await Promise.all([
+  getGuideEntry("obelisco-y-calle-real"),
+  getGuideEntry("plaza-maria-pita"),
+]);
 const omakase = await getEntry("foodAndDrink", "omakase");
 ---
 
@@ -42,14 +45,12 @@ const omakase = await getEntry("foodAndDrink", "omakase");
       </p>
       <div class="not-prose">
         <NoteList
-          items={[
-            {
-              title: entry.data.title,
-              href: getGuideHref(entry.id),
-              image: entry.data.image,
-              description: entry.data.description,
-            },
-          ]}
+          items={guideEntries.map(({ id, data }) => ({
+            title: data.title,
+            href: getGuideHref(id),
+            image: data.image,
+            description: data.description,
+          }))}
         />
       </div>
       <p>

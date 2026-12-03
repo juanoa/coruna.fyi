@@ -7,7 +7,7 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ul class="space-y-1" role="list">
+<ul class="space-y-3" role="list">
   {items.map((item) => (
     <li>
       <a href={item.href} class="group flex min-h-control items-center gap-3 rounded-card border border-line/70 p-1.5 pr-3 hover:bg-soft/50 focus-visible:bg-soft/50 focus-visible:outline-2 focus-visible:outline-sea focus-visible:outline-offset-2">
